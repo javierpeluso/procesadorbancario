@@ -9,6 +9,8 @@ import os, json
 from datetime import datetime
 from processor import BankProcessor
 from excel_generator import generate_excel
+import sys
+import os
 
 # ─────────────────────────────────────────────────────────────────────────────
 # CONFIGURACIÓN DE BANCOS Y SUBTIPOS
@@ -92,7 +94,12 @@ BANK_CONFIG = {
     },
 }
 
-HISTORY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lead_id_history.json")
+if getattr(sys, 'frozen', False):
+    BASE_DIR = os.path.dirname(sys.executable)
+else:
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+HISTORY_FILE = os.path.join(BASE_DIR, "lead_id_history.json")
 
 
 def load_history():
